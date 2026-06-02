@@ -1,5 +1,6 @@
 "use client";
 
+import { useMobileWaitlistForm } from "@/hooks/useMobileWaitlistForm";
 import { type CSSProperties, type FormEvent, useState } from "react";
 
 type WaitlistFormProps = {
@@ -8,6 +9,7 @@ type WaitlistFormProps = {
 };
 
 export function WaitlistForm({ className = "", style }: WaitlistFormProps) {
+  const formRef = useMobileWaitlistForm();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle",
   );
@@ -58,6 +60,8 @@ export function WaitlistForm({ className = "", style }: WaitlistFormProps) {
 
   return (
     <form
+      ref={formRef}
+      data-waitlist-form
       onSubmit={handleSubmit}
       className={`flex flex-col gap-[20px] ${className}`}
       style={style}
@@ -71,8 +75,9 @@ export function WaitlistForm({ className = "", style }: WaitlistFormProps) {
           name="name"
           required
           autoComplete="name"
+          enterKeyHint="next"
           placeholder="Your name"
-          className="h-[52px] w-full rounded-xl border border-solid border-[#E0DCD4] bg-white px-[16px] text-[17px] text-[#171717] outline-none placeholder:text-[#9A9A9A] focus:border-[#9E6238] focus:ring-2 focus:ring-[#9E6238]/20"
+          className="waitlist-field h-[52px] w-full rounded-xl border border-solid border-[#E0DCD4] bg-white px-[16px] text-[16px] text-[#171717] outline-none placeholder:text-[#9A9A9A] focus:border-[#9E6238] focus:ring-2 focus:ring-[#9E6238]/20"
         />
       </label>
       <label className="flex flex-col gap-[10px] font-['Inter',system-ui,sans-serif]">
@@ -84,8 +89,10 @@ export function WaitlistForm({ className = "", style }: WaitlistFormProps) {
           name="email"
           required
           autoComplete="email"
+          inputMode="email"
+          enterKeyHint="done"
           placeholder="you@email.org"
-          className="h-[52px] w-full rounded-xl border border-solid border-[#E0DCD4] bg-white px-[16px] text-[17px] text-[#171717] outline-none placeholder:text-[#9A9A9A] focus:border-[#9E6238] focus:ring-2 focus:ring-[#9E6238]/20"
+          className="waitlist-field h-[52px] w-full rounded-xl border border-solid border-[#E0DCD4] bg-white px-[16px] text-[16px] text-[#171717] outline-none placeholder:text-[#9A9A9A] focus:border-[#9E6238] focus:ring-2 focus:ring-[#9E6238]/20"
         />
       </label>
       {status === "error" && (

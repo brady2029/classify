@@ -93,8 +93,57 @@
 html,
 body {
   margin: 0;
-  overflow-x: hidden;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Desktop: keep the canvas centered without horizontal scroll. */
+html:not([data-viewport-fit="true"]),
+html:not([data-viewport-fit="true"]) body,
+html:not([data-viewport-fit="true"]) .page-shell {
+  overflow-x: hidden;
+}
+
+/*
+ * Mobile fit: use native viewport scaling (no CSS transform scale) so pinch-zoom
+ * stays smooth. Allow pan + pinch; avoid overflow:hidden fighting the browser.
+ */
+html[data-viewport-fit="true"],
+html[data-viewport-fit="true"] body,
+html[data-viewport-fit="true"] .page-shell {
+  overflow-x: auto;
+  overflow-y: auto;
+  width: 100%;
+  min-height: 100%;
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+}
+
+html[data-viewport-fit="true"] .design-canvas {
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+html[data-viewport-fit="true"] button,
+html[data-viewport-fit="true"] a {
+  touch-action: manipulation;
+}
+
+/* Waitlist fields: allow pinch-zoom; 16px avoids iOS focus zoom fighting our JS viewport. */
+html[data-viewport-fit="true"] [data-waitlist-form] .waitlist-field,
+html[data-waitlist-typing="true"] [data-waitlist-form] .waitlist-field {
+  touch-action: auto;
+  font-size: 16px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+html[data-waitlist-typing="true"],
+html[data-waitlist-typing="true"] body,
+html[data-waitlist-typing="true"] .page-shell {
+  overflow-x: auto;
+  overflow-y: auto;
+  touch-action: pan-x pan-y pinch-zoom;
 }

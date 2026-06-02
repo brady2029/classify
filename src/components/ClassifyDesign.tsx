@@ -17,27 +17,48 @@ function scrollToSection(id: string) {
 
 export function ClassifyDesign() {
   return (
-    <div id="top" className="[font-synthesis:none] relative h-[3160px] w-[1440px] overflow-visible bg-[#9E6238] antialiased">
-      <div className="w-[1440px] h-[1345px] left-[0px] top-[0px] absolute bg-[#FAF7EF]">
+    <div id="top" className="[font-synthesis:none] relative h-[3064px] w-[1440px] overflow-visible bg-[#9E6238] antialiased">
+      <div
+        className="absolute left-[0px] top-[0px] h-[1307px] w-[1440px]"
+        style={{
+          backgroundImage:
+            "linear-gradient(in oklab 180deg, oklab(100% 0 0) 1.12%, 16.23%, oklab(84.1% 0.0002 0.048) 39.74%)",
+        }}
+      >
+        <div
+          className="pointer-events-none absolute left-0 top-0 h-[512px] w-[512px] origin-top-left bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url(/images/stars.png)",
+            transform: "translate(374px, 425px) rotate(127.93deg)",
+          }}
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute left-0 top-0 h-[512px] w-[512px] origin-top-left bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url(/images/stars.png)",
+            transform: "translate(1294.374px, 147.756px) rotate(35.25deg)",
+          }}
+          aria-hidden
+        />
         <div className="w-[1440px] h-[697px] left-[0px] top-[648px] rounded-tl-[50px] rounded-tr-[50px] absolute bg-[#9E6238]" />
         <div
-          className="absolute left-1/2 top-[228px] w-full max-w-[1440px] -translate-x-1/2 overflow-visible px-6 pb-2 text-center text-[75px] font-bold leading-[1.15] tracking-[-0.03em] whitespace-pre-wrap font-['Inter',system-ui,sans-serif] filter-[drop-shadow(#00000033_0px_2px_0.375px)] text-transparent bg-clip-text"
+          className="absolute left-[0px] top-[228px] h-[209px] w-[1440px] overflow-visible text-center text-[75px] font-bold leading-[70px] tracking-[-0.03em] whitespace-pre-wrap font-['Inter',system-ui,sans-serif] filter-[drop-shadow(#00000033_0px_2px_0.375px)] text-transparent bg-clip-text"
           style={{
             backgroundImage:
               "linear-gradient(in oklab 180deg, oklab(56.4% 0.056 0.078) 0%, oklab(53.1% 0.030 0.043) 87.39%)",
           }}
         >
-          Help students learn <br />
-          better using Classify.
+          Help students learn more <br />
+          efficiently using Classify.
         </div>
-        <div className="absolute left-1/2 top-[436px] flex -translate-x-1/2 items-center gap-[10px]">
         <button
           type="button"
           onClick={() => scrollToSection("waitlist")}
-          className="relative h-[47px] w-[176.46px] shrink-0 cursor-pointer border-0 bg-transparent p-0 transition-opacity hover:opacity-85"
+          className="absolute left-[538px] top-[402px] h-[47px] w-[176.46px] cursor-pointer border-0 bg-transparent p-0 transition-opacity hover:opacity-85"
           aria-label="Scroll to waitlist"
         >
-          <div className="w-[176.46px] h-[47px] left-[0px] top-[0px] rounded-xl absolute" style={{ backgroundImage: 'linear-gradient(in oklab 180deg, oklab(56.4% 0.056 0.078) 0%, oklab(56.4% 0.056 0.078) 30.73%, oklab(50.9% 0.049 0.068) 66.83%, oklab(56.4% 0.056 0.078) 99.48%)' }} />
+          <div className="absolute left-[0px] top-[0px] h-[47px] w-[176.46px] rounded-xl shadow-[0_2px_3px_#00000033]" style={{ backgroundImage: 'linear-gradient(in oklab 180deg, oklab(56.4% 0.056 0.078) 0%, oklab(56.4% 0.056 0.078) 30.73%, oklab(56.4% 0.056 0.078) 66.83%, oklab(56.4% 0.056 0.078) 99.48%)' }} />
           <div className="w-[152.26px] h-[23.04px] left-[11.09px] top-[11.98px] text-[19px] text-center leading-[131%] [letter-spacing:-0.05em] absolute font-['Inter',system-ui,sans-serif] font-bold flex justify-center flex-wrap text-white">
             Try Classify
           </div>
@@ -45,49 +66,46 @@ export function ClassifyDesign() {
         <button
           type="button"
           onClick={() => scrollToSection("why-us")}
-          className="relative h-[47px] w-[176.46px] shrink-0 cursor-pointer border-0 bg-transparent p-0 transition-opacity hover:opacity-85"
+          className="absolute left-[727px] top-[406px] h-[47px] w-[176.46px] cursor-pointer border-0 bg-transparent p-0 transition-opacity hover:opacity-85"
           aria-label="Scroll to Why us section"
         >
-          <div className="w-[176.46px] h-[47px] left-[0px] top-[0px] rounded-xl absolute bg-black border-2 border-solid border-[#FAF7EF]" />
+          <div className="absolute left-[0px] top-[0px] h-[47px] w-[176.46px] rounded-xl bg-black border-2 border-solid border-black shadow-[0_2px_3px_#00000033]" />
           <div className="w-[152.26px] h-[23.04px] left-[11.09px] top-[11.98px] text-[19px] text-center leading-[131%] [letter-spacing:-0.05em] absolute font-['Inter',system-ui,sans-serif] font-bold flex justify-center flex-wrap text-white">
             Why us?
           </div>
         </button>
-        </div>
         <div
-          className="absolute left-1/2 top-[72px] h-[68px] w-[1280px] max-w-[calc(100%-160px)] -translate-x-1/2 rounded-[20px] filter-[drop-shadow(#00000040_0px_0px_2px)]"
+          className="absolute left-[80px] top-[72px] h-[68px] w-[1280px] rounded-[20px] filter-[drop-shadow(#00000040_0px_0px_2px)]"
           style={{ backgroundImage: 'linear-gradient(in oklab 180deg, oklab(55.4% 0.056 0.078) 0%, oklab(56.4% 0.056 0.078) 43.75%, oklab(53.2% 0.053 0.075) 100%)' }}
         />
-        <div className="absolute left-1/2 top-[97px] flex h-[18px] w-[1200px] max-w-[calc(100%-240px)] -translate-x-1/2 items-center justify-between">
-          <div className="flex items-center gap-[67px]">
-            <a
-              href="#top"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("top");
-              }}
-              className="text-[17px] leading-[103%] tracking-[-0.06em] font-['Inter',system-ui,sans-serif] font-bold text-white no-underline transition-opacity hover:opacity-80"
-            >
-              Home
-            </a>
-            <a
-              href="#waitlist"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("waitlist");
-              }}
-              className="text-[17px] leading-[103%] tracking-[-0.06em] font-['Inter',system-ui,sans-serif] font-bold text-white no-underline transition-opacity hover:opacity-80"
-            >
-              About Us
-            </a>
-          </div>
+        <div className="absolute left-[120px] top-[97px] h-[18px] w-[1200px]">
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("top");
+            }}
+            className="absolute left-[0px] top-[0px] text-[17px] leading-[103%] tracking-[-0.06em] font-['Inter',system-ui,sans-serif] font-bold text-white no-underline transition-opacity hover:opacity-80"
+          >
+            Home
+          </a>
           <a
             href="#waitlist"
             onClick={(e) => {
               e.preventDefault();
               scrollToSection("waitlist");
             }}
-            className="text-[17px] leading-[103%] tracking-[-0.06em] font-['Inter',system-ui,sans-serif] font-bold text-white no-underline transition-opacity hover:opacity-80"
+            className="absolute left-[115px] top-[0px] text-[17px] leading-[103%] tracking-[-0.06em] font-['Inter',system-ui,sans-serif] font-bold text-white no-underline transition-opacity hover:opacity-80"
+          >
+            About Us
+          </a>
+          <a
+            href="#waitlist"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("waitlist");
+            }}
+            className="absolute left-[1072px] top-[0px] text-[17px] leading-[103%] tracking-[-0.06em] font-['Inter',system-ui,sans-serif] font-bold text-white no-underline transition-opacity hover:opacity-80"
           >
             Join The Waitlist
           </a>
@@ -201,17 +219,16 @@ export function ClassifyDesign() {
             </div>
           </div>
         </div>
-        <div className="w-[364px] h-[546px] left-[1094px] top-[100px] absolute" />
-        <div className="w-[470px] h-[705px] left-[1028.24px] top-[789.15px] [background-position-x:center] [background-position-y:center] absolute filter-[drop-shadow(#00000040_-13px_0px_2px)] bg-cover bg-position-[50%] origin-top-left" style={{ backgroundImage: 'url(/images/logo.png)', rotate: '3.54deg' }} />
+        <div className="absolute left-[1028px] top-[789px] h-[705px] w-[470px] origin-top-left bg-cover bg-center filter-[drop-shadow(#00000040_-13px_0px_2px)]" style={{ backgroundImage: "url(/images/logo.png)", rotate: "3.54deg" }} />
       </div>
       <div
         id="why-us"
-        className="absolute left-[0px] top-[1377px] h-[622px] w-[1440px] scroll-mt-8"
+        className="absolute left-[0px] top-[1307px] h-[692px] w-[1440px] scroll-mt-8"
       >
-        <div className="w-[1440px] h-[622px] left-[0px] top-[0px] absolute bg-white" />
+        <div className="absolute left-[0px] top-[16px] h-[662px] w-[1440px] bg-white" />
         <ScrollReveal
           direction="left"
-          className="absolute bottom-[56px] left-[85px] right-[649px] top-[46px] overflow-clip rounded-2xl [box-shadow:#FFFFFF0F_0px_1px_0px_inset,#0000004D_0px_4px_10px] bg-[#1D1D20]"
+          className="absolute bottom-[51px] left-[86px] right-[648px] top-[51px] overflow-clip rounded-2xl [box-shadow:#FFFFFF0F_0px_1px_0px_inset,#0000004D_0px_4px_10px] bg-[#1D1D20]"
         >
         <div className="relative h-full w-full">
           <div className="w-[32px] left-[128px] top-[40px] bottom-[448px] rounded-full overflow-clip absolute">
@@ -238,37 +255,34 @@ export function ClassifyDesign() {
         <ScrollReveal
           direction="right"
           delay={60}
-          className="absolute left-[834px] top-[71px] w-[454px] content-center font-['Inter',system-ui,sans-serif] font-semibold text-black text-3xl/7.5"
+          className="absolute left-[834px] top-[71px] w-[454px] content-center font-['Inter',system-ui,sans-serif] font-semibold text-black text-3xl/[30px]"
         >
           utilizing artificial intelligence as a tool to learn:
         </ScrollReveal>
         <ScrollReveal
           direction="right"
           delay={100}
-          className="absolute left-[886px] top-[170px] w-[411px] font-['Inter',system-ui,sans-serif] font-semibold text-black"
+          className="absolute left-[886px] top-[170px] w-[411px] whitespace-pre-wrap font-['Inter',system-ui,sans-serif] font-semibold text-black text-3xl/[35px]"
         >
-          <p className="text-3xl/8.75">
-            • when students get stuck, they receive live hints to help them continue
-          </p>
-          <p className="mt-6 text-3xl/8.75">
-            • students can’t just write the answer; Classify looks for the correct processes
-          </p>
+          {`• when students get stuck, they receive live hints to help them continue
+
+• students can’t just write the answer; Classify looks for the correct processes `}
         </ScrollReveal>
         <ScrollReveal
           direction="right"
           delay={140}
-          className="pointer-events-none absolute left-[978px] top-[422px] origin-top-left"
-          style={{ rotate: "348.12deg" }}
+          className="pointer-events-none absolute left-[0px] top-[0px] h-[403px] w-[494px] origin-top-left"
+          style={{ rotate: "348.12deg", translate: "977.56px 421.702px" }}
         >
           <Section2Abstract />
         </ScrollReveal>
       </div>
       <div
         id="waitlist"
-        className="absolute left-[0px] top-[2000px] h-[1160px] w-[1440px] scroll-mt-8 overflow-clip"
+        className="absolute left-[0px] top-[1946px] h-[1118px] w-[1440px] scroll-mt-8 overflow-clip"
       >
         <ScrollReveal
-          className="absolute left-[96px] top-[70px] w-max max-w-7xl content-center whitespace-pre font-['Inter',system-ui,sans-serif] font-semibold text-white text-[50px]/12.5"
+          className="absolute left-[96px] top-[70px] w-max max-w-[1280px] content-center whitespace-pre font-['Inter',system-ui,sans-serif] font-semibold text-white text-[50px]/[50px]"
         >
           built by experienced tutors looking to improve <br />educational software for teachers and students.
         </ScrollReveal>
@@ -290,7 +304,7 @@ export function ClassifyDesign() {
           keep updated on our demo release and early testing opportuntities this summer
         </ScrollReveal>
         <div
-          className="absolute left-[calc(50%-3px)] top-[751px] h-[417px] w-[1446px] bg-black"
+          className="absolute left-1/2 top-[701px] h-[417px] w-[1446px] bg-black"
           style={{ translate: "-50%" }}
         >
         <div className="w-[1446px] h-[417px] left-[0px] top-[0px] absolute bg-black">
@@ -303,8 +317,8 @@ export function ClassifyDesign() {
                       Classify
                     </div>
                   </div>
-                  <div className="w-[304px] content-center font-['Inter',system-ui,sans-serif] text-[#727272] text-sm/5.75">
-                    Changing the way that students and teachers interact with edtech software.
+                  <div className="w-[304px] content-center font-['Inter',system-ui,sans-serif] text-[#727272] text-sm/[23px]">
+                    Building coordination tools for organizations of all shapes and sizes. Hiring is just the start.
                   </div>
                 </div>
               </div>

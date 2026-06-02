@@ -15,9 +15,18 @@ const mulish = Mulish({
 });
 
 export const metadata: Metadata = {
-  title: "Classify — Help students learn better",
+  title: "Classify — Help students learn more efficiently",
   description:
-    "Help students learn better using Classify. AI-powered educational software built by experienced tutors.",
+    "Help students learn more efficiently using Classify. AI-powered educational software built by experienced tutors.",
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  minimumScale: 0.5,
+  maximumScale: 5,
+  userScalable: true,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -26,8 +35,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${mulish.variable}`}>
-      <body className="min-h-screen antialiased">{children}</body>
+    <html
+      lang="en"
+      className={`${inter.variable} ${mulish.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen antialiased" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

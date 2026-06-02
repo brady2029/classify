@@ -1,9 +1,18 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
+import {
+  RESTORE_VIEWPORT_EVENT,
+  isWaitlistTyping,
+} from "@/lib/mobileWaitlistViewport";
+import {
+  useLayoutEffect,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 
 const DESIGN_WIDTH = 1440;
-const DESIGN_HEIGHT = 3160;
+const DESIGN_HEIGHT = 3064;
 
 type DesignScalerProps = {
   children: ReactNode;
@@ -11,54 +20,118 @@ type DesignScalerProps = {
   height?: number;
 };
 
+type LayoutMode = "pending" | "desktop" | "mobile-fit";
+
+function ensureViewportMeta() {
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.name = "viewport";
+    document.head.appendChild(meta);
+  }
+
+  return meta;
+}
+
+function setViewportFitAttribute(enabled: boolean) {
+  if (enabled) {
+    document.documentElement.dataset.viewportFit = "true";
+  } else {
+    delete document.documentElement.dataset.viewportFit;
+  }
+}
+
 export function DesignScaler({
   children,
   width = DESIGN_WIDTH,
   height = DESIGN_HEIGHT,
 }: DesignScalerProps) {
-  const [scale, setScale] = useState(1);
+  const [layoutMode, setLayoutMode] = useState<LayoutMode>("pending");
 
   useLayoutEffect(() => {
-    const viewportWidth = window.innerWidth;
-    setScale(viewportWidth < width ? viewportWidth / width : 1);
-  }, [width]);
+    const meta = ensureViewportMeta();
 
-  useEffect(() => {
-    let frame = 0;
+    const applyLayout = () => {
+      if (isWaitlistTyping()) return;
 
-    const updateScale = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const viewportWidth = window.innerWidth;
-        setScale(viewportWidth < width ? viewportWidth / width : 1);
-      });
+      const viewportWidth = window.innerWidth;
+
+      if (viewportWidth >= width) {
+        meta.content =
+          "width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover";
+        setViewportFitAttribute(false);
+        setLayoutMode("desktop");
+        return;
+      }
+
+      const initialScale = Number((viewportWidth / width).toFixed(4));
+      const minScale = Math.max(0.15, Number((initialScale * 0.5).toFixed(4)));
+
+      meta.content = [
+        `width=${width}`,
+        `initial-scale=${initialScale}`,
+        `minimum-scale=${minScale}`,
+        "maximum-scale=5",
+        "user-scalable=yes",
+        "viewport-fit=cover",
+      ].join(", ");
+
+      setViewportFitAttribute(true);
+      setLayoutMode("mobile-fit");
     };
 
-    window.addEventListener("resize", updateScale, { passive: true });
+    applyLayout();
+
+    const handleRestoreViewport = () => applyLayout();
+
+    window.addEventListener("resize", applyLayout, { passive: true });
+    window.addEventListener("orientationchange", applyLayout, {
+      passive: true,
+    });
+    window.addEventListener(RESTORE_VIEWPORT_EVENT, handleRestoreViewport);
+
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", updateScale);
+      window.removeEventListener("resize", applyLayout);
+      window.removeEventListener("orientationchange", applyLayout);
+      window.removeEventListener(
+        RESTORE_VIEWPORT_EVENT,
+        handleRestoreViewport,
+      );
+      setViewportFitAttribute(false);
     };
   }, [width]);
+
+  const canvasStyle: CSSProperties = {
+    width,
+    height,
+  };
+
+  if (layoutMode === "mobile-fit") {
+    return (
+      <div className="design-canvas mx-auto shrink-0" style={canvasStyle}>
+        {children}
+      </div>
+    );
+  }
+
+  if (layoutMode === "desktop") {
+    return (
+      <div className="design-canvas mx-auto shrink-0" style={canvasStyle}>
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div
-      className="mx-auto shrink-0"
+      className="design-canvas mx-auto shrink-0"
       style={{
-        width: width * scale,
-        height: height * scale,
+        width,
+        height,
       }}
     >
-      <div
-        className="origin-top-left"
-        style={{
-          width,
-          height,
-          transform: `scale(${scale})`,
-        }}
-      >
-        {children}
-      </div>
+      {children}
     </div>
   );
 }
