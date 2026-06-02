@@ -128,7 +128,7 @@ html[data-viewport-fit="true"] .design-canvas {
 
 html[data-viewport-fit="true"] button,
 html[data-viewport-fit="true"] a {
-  touch-action: manipulation;
+  touch-action: pan-x pan-y pinch-zoom;
 }
 
 /* Waitlist fields: allow pinch-zoom; 16px avoids iOS focus zoom fighting our JS viewport. */

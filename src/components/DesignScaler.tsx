@@ -2,7 +2,11 @@
 
 import {
   RESTORE_VIEWPORT_EVENT,
+  applyDesktopViewport,
+  applyMobileFitViewport,
   isWaitlistTyping,
+  isUserZoomed,
+  reconcileViewportAfterZoom,
 } from "@/lib/mobileWaitlistViewport";
 import {
   useLayoutEffect,
@@ -50,54 +54,76 @@ export function DesignScaler({
   const [layoutMode, setLayoutMode] = useState<LayoutMode>("pending");
 
   useLayoutEffect(() => {
-    const meta = ensureViewportMeta();
+    ensureViewportMeta();
 
-    const applyLayout = () => {
+    let orientationTimer = 0;
+    let zoomReconcileTimer = 0;
+
+    const applyLayout = (options: { force?: boolean } = {}) => {
       if (isWaitlistTyping()) return;
 
       const viewportWidth = window.innerWidth;
+      const isDesktop = viewportWidth >= width;
 
-      if (viewportWidth >= width) {
-        meta.content =
-          "width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover";
+      if (isDesktop) {
+        applyDesktopViewport();
         setViewportFitAttribute(false);
         setLayoutMode("desktop");
         return;
       }
 
-      const initialScale = Number((viewportWidth / width).toFixed(4));
-      const minScale = Math.max(0.15, Number((initialScale * 0.5).toFixed(4)));
-
-      meta.content = [
-        `width=${width}`,
-        `initial-scale=${initialScale}`,
-        `minimum-scale=${minScale}`,
-        "maximum-scale=5",
-        "user-scalable=yes",
-        "viewport-fit=cover",
-      ].join(", ");
-
+      applyMobileFitViewport(width, options);
       setViewportFitAttribute(true);
       setLayoutMode("mobile-fit");
     };
 
-    applyLayout();
+    const mq = window.matchMedia(`(min-width: ${width}px)`);
+    const handleMediaChange = () => applyLayout({ force: true });
 
-    const handleRestoreViewport = () => applyLayout();
+    const handleOrientationChange = () => {
+      window.clearTimeout(orientationTimer);
+      orientationTimer = window.setTimeout(() => applyLayout({ force: true }), 300);
+    };
 
-    window.addEventListener("resize", applyLayout, { passive: true });
-    window.addEventListener("orientationchange", applyLayout, {
-      passive: true,
-    });
+    const handlePageshow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        applyLayout({ force: true });
+      }
+    };
+
+    const handleRestoreViewport = () => {
+      if (!isWaitlistTyping()) {
+        applyLayout();
+      }
+    };
+
+    const scheduleZoomReconcile = () => {
+      window.clearTimeout(zoomReconcileTimer);
+      zoomReconcileTimer = window.setTimeout(() => {
+        if (!isUserZoomed()) {
+          reconcileViewportAfterZoom();
+        }
+      }, 120);
+    };
+
+    applyLayout({ force: true });
+
+    mq.addEventListener("change", handleMediaChange);
+    window.addEventListener("orientationchange", handleOrientationChange);
+    window.addEventListener("pageshow", handlePageshow);
     window.addEventListener(RESTORE_VIEWPORT_EVENT, handleRestoreViewport);
+    window.visualViewport?.addEventListener("resize", scheduleZoomReconcile);
+    window.visualViewport?.addEventListener("scroll", scheduleZoomReconcile);
 
     return () => {
-      window.removeEventListener("resize", applyLayout);
-      window.removeEventListener("orientationchange", applyLayout);
-      window.removeEventListener(
-        RESTORE_VIEWPORT_EVENT,
-        handleRestoreViewport,
-      );
+      window.clearTimeout(orientationTimer);
+      window.clearTimeout(zoomReconcileTimer);
+      mq.removeEventListener("change", handleMediaChange);
+      window.removeEventListener("orientationchange", handleOrientationChange);
+      window.removeEventListener("pageshow", handlePageshow);
+      window.removeEventListener(RESTORE_VIEWPORT_EVENT, handleRestoreViewport);
+      window.visualViewport?.removeEventListener("resize", scheduleZoomReconcile);
+      window.visualViewport?.removeEventListener("scroll", scheduleZoomReconcile);
       setViewportFitAttribute(false);
     };
   }, [width]);
